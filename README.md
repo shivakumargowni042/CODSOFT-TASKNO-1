@@ -1,5 +1,7 @@
 # Student Management System
 
+[![CI](https://github.com/shivakumargowni042/CODSOFT-TASKNO-1/actions/workflows/ci.yml/badge.svg)](https://github.com/shivakumargowni042/CODSOFT-TASKNO-1/actions/workflows/ci.yml)
+
 A command-line application built in Java for managing student records. It handles the full CRUD cycle — adding, viewing, searching, updating, and deleting records — and persists everything to a plain-text data file so nothing is lost between runs. The project was built as part of the CodSoft Industrial Training Programme (Week 1).
 
 ## Overview

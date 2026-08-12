@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile
+        run: |
+          cd src
+          javac -Xlint:all *.java
+
+      - name: Smoke test (add, view, exit)
+        run: |
+          cd src
+          printf '1\n101\nTest Student\n20\nMale\nComputer Science\ntest@example.com\n5551234\n85\n\n2\n0\n' | java Main > output.txt 2>&1
+          grep -q "Student added successfully" output.txt
+          grep -q "Test Student" output.txt
+          grep -q "Exiting application. Goodbye!" output.txt
+
+      - name: Test corrupted data file is handled gracefully
+        run: |
+          cd src
+          printf '102|Bob Smith|99|Male|Physics|b@b.com|555|70.0\n103|Carol Lee|19|Female|Physics|c@c.com|666|45.0\n0|Bad|999|Male|X|bad@x.com|0|500\n102|Duplicate|20|M|Physics|d@d.com|1|55\ngarbage not a record\n' > students.txt
+          printf '2\n0\n' | java Main > output2.txt 2>&1
+          grep -q "Bob Smith" output2.txt
+          grep -q "Carol Lee" output2.txt
+          grep -c "Duplicate" output2.txt | grep -q "^0$"
