@@ -32,11 +32,13 @@ public final class Console {
         System.out.println(BLUE + "=".repeat(HEADER_WIDTH) + RESET);
     }
 
-    /** Pauses until the user presses Enter. */
+    /** Pauses until the user presses Enter. No-ops if input has ended. */
     public static void pause(Scanner scanner) {
         System.out.println();
-        System.out.print(YELLOW + "Press Enter to continue..." + RESET);
-        scanner.nextLine();
+        if (scanner.hasNextLine()) {
+            System.out.print(YELLOW + "Press Enter to continue..." + RESET);
+            scanner.nextLine();
+        }
     }
 
     public static void success(String msg) {

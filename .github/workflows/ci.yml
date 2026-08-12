@@ -27,7 +27,7 @@ jobs:
       - name: Smoke test (add, view, exit)
         run: |
           cd src
-          printf '1\n101\nTest Student\n20\nMale\nComputer Science\ntest@example.com\n5551234\n85\n\n2\n0\n' | java Main > output.txt 2>&1
+          printf '1\n101\nTest Student\n20\nMale\nComputer Science\ntest@example.com\n5551234\n85\n\n2\n\n0\n' | java Main > output.txt 2>&1
           grep -q "Student added successfully" output.txt
           grep -q "Test Student" output.txt
           grep -q "Exiting application. Goodbye!" output.txt

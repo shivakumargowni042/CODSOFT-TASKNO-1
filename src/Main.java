@@ -14,6 +14,11 @@ public class Main {
             Console.clearScreen();
             printMenu();
             System.out.print("Enter Choice: ");
+            if (!scanner.hasNextLine()) {
+                Console.info("Input stream ended. Exiting application. Goodbye!");
+                scanner.close();
+                return;
+            }
             String input = scanner.nextLine().trim();
 
             switch (input) {
