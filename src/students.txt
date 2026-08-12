@@ -1,0 +1,2 @@
+102|Bob Smith|99|Male|Physics|b@b.com|555|70.0
+103|Carol Lee|19|Female|Physics|c@c.com|666|45.0
